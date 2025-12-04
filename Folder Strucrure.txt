@@ -1,0 +1,500 @@
+/
+├── server.js              
+├── package.json           
+├── .env                   
+├── .gitignore             
+└── src                    
+    ├── config             
+    │   └── db.js          # Mongoose connection setup.
+    │
+    ├── models             
+    │   ├── User.js        
+    │   ├── Course.js      
+    │   ├── Enrollment.js  
+    │   └── Progress.js    
+    │
+    ├── routes             
+    │   ├── authRoutes.js  
+    │   ├── courseRoutes.js
+    │   └── enrollmentRoutes.js 
+        ---progressRoutes.js
+        ---reportRoutes.js
+    │
+    ├── controllers        
+    │   ├── authController.js
+    │   ├── courseController.js
+    │   └── enrollmentController.js
+        ---reportController.js
+        ---progressController.js
+    │
+    ├── middlewares        
+    │   ├── authMiddleware.js # JWT verification and role checks.
+    │   └── errorHandler.js   # Global error handling middleware.
+    │
+    └── utils            
+        └── ApiResponse.js # Success response class.
+
+
+1.
+{
+    "username": "prof_alice",
+    "email": "alice@academy.com",
+    "password": "securepassword",
+    "role": "instructor",
+    "firstName": "Alice",
+    "lastName": "Smith"
+}
+Token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmRjMzY5ZTg1ZDFkZTIxNTA0MjJiOSIsInJvbGUiOiJpbnN0cnVjdG9yIiwiaWF0IjoxNzY0NjA2OTc3LCJleHAiOjE3NjQ3Nzk3Nzd9.-fBd5rATM2G5TtXpJCJgFT2gQ8XAwJLVBmvEzijNkV4
+2.
+{
+    "username": "stud_alice",
+    "email": "alice@student.com",
+    "password": "securepassword",
+    "role": "student",
+    "firstName": "Alice",
+    "lastName": "Smith"
+}
+Token:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmRjM2I0ZTg1ZDFkZTIxNTA0MjJiZSIsInJvbGUiOiJzdHVkZW50IiwiaWF0IjoxNzY0NjA3MjY5LCJleHAiOjE3NjQ3ODAwNjl9.HThUxvSPN68JvcJo0554BVMHPpg5b5XkTC-7_0lxQwU
+
+3.
+{
+    "title": "Advanced Node.js API Design",
+    "description": "Building scalable RESTful services.",
+    "price": 499.99,
+    "category": "Web Development",
+    "status": "published"
+}
+
+result:
+{
+    "statusCode": 201,
+    "data": {
+        "title": "Advanced Node.js API Design",
+        "description": "Building scalable RESTful services.",
+        "instructor": "692dc369e85d1de2150422b9",
+        "price": 499.99,
+        "category": "Web Development",
+        "status": "published",
+        "_id": "692dc4a0e85d1de2150422c1",
+        "createdAt": "2025-12-01T16:38:56.488Z",
+        "updatedAt": "2025-12-01T16:38:56.488Z",
+        "__v": 0
+    },
+    "message": "Course created successfully.",
+    "success": true
+}
+//Registration
+4.
+{
+    "username": "madhu",
+    "email": "madhu@student.com",
+    "password": "madhu",
+    "role": "student",
+    "firstName": "Madhu",
+    "lastName": "Sekar"
+}
+
+{
+    "statusCode": 201,
+    "data": {
+        "user": {
+            "_id": "693187c25fe5f9f87fe87a50",
+            "username": "madhu",
+            "email": "madhu@student.com",
+            "role": "student"
+        },
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzE4N2MyNWZlNWY5Zjg3ZmU4N2E1MCIsInJvbGUiOiJzdHVkZW50IiwiaWF0IjoxNzY0ODUzNjk4LCJleHAiOjE3NjUwMjY0OTh9.gIqHVIgGLuBjIEw_6vENhhW0HSB_Nkt_DdlKQOu_o3c"
+    },
+    "message": "Registration successful.",
+    "success": true
+}
+
+{
+    "username": "madhumitha",
+    "email": "madhumitha@instructor.com",
+    "password": "madhumitha",
+    "role": "instructor",
+    "firstName": "Madhu",
+    "lastName": "mitha"
+}
+
+{
+    "statusCode": 201,
+    "data": {
+        "user": {
+            "_id": "693187e15fe5f9f87fe87a53",
+            "username": "madhumitha",
+            "email": "madhumitha@instructor.com",
+            "role": "instructor"
+        },
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzE4N2UxNWZlNWY5Zjg3ZmU4N2E1MyIsInJvbGUiOiJpbnN0cnVjdG9yIiwiaWF0IjoxNzY0ODUzNzI5LCJleHAiOjE3NjUwMjY1Mjl9.InzG6f88KSfsgQ5dMVtfFKLo1Cq2xYMFOxnqpvsufig"
+    },
+    "message": "Registration successful.",
+    "success": true
+}
+
+{
+    "success": false,
+    "message": "Please fill in all required fields."
+}
+
+{
+    "success": false,
+    "message": "User with this email or username already exists."
+}
+
+{
+    "success": false,
+    "message": "Invalid role specified."
+}
+
+//Login
+{
+    "success": false,
+    "message": "Please provide email and password."
+}
+{
+    "success": false,
+    "message": "Invalid credentials."
+}
+
+{
+    "statusCode": 200,
+    "data": {
+        "user": {
+            "_id": "693187c25fe5f9f87fe87a50",
+            "username": "madhu",
+            "email": "madhu@student.com",
+            "role": "student",
+            "firstName": "Madhu"
+        },
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzE4N2MyNWZlNWY5Zjg3ZmU4N2E1MCIsInJvbGUiOiJzdHVkZW50IiwiaWF0IjoxNzY0ODU0MTMzLCJleHAiOjE3NjUwMjY5MzN9.9n0-T9Z8WLnMRmUddSlG7oN4wynMUtQhWWAQ99flt8Y"
+    },
+    "message": "Login successful.",
+    "success": true
+}
+
+{
+    "statusCode": 200,
+    "data": {
+        "user": {
+            "_id": "693187e15fe5f9f87fe87a53",
+            "username": "madhumitha",
+            "email": "madhumitha@instructor.com",
+            "role": "instructor",
+            "firstName": "Madhu"
+        },
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MzE4N2UxNWZlNWY5Zjg3ZmU4N2E1MyIsInJvbGUiOiJpbnN0cnVjdG9yIiwiaWF0IjoxNzY0ODU0MjEwLCJleHAiOjE3NjUwMjcwMTB9.5yAO5m5OpQkzGPgZfAoquLcmm4yTwjnrgKAHPqP9rWE"
+    },
+    "message": "Login successful.",
+    "success": true
+}
+
+//Profile
+{
+    "statusCode": 200,
+    "data": {
+        "_id": "693187c25fe5f9f87fe87a50",
+        "username": "madhu",
+        "email": "madhu@student.com",
+        "role": "student",
+        "firstName": "Madhu",
+        "lastName": "Sekar",
+        "createdAt": "2025-12-04T13:08:18.322Z",
+        "updatedAt": "2025-12-04T13:08:18.322Z",
+        "__v": 0
+    },
+    "message": "User profile retrieved successfully.",
+    "success": true
+}
+
+{
+    "success": false,
+    "message": "Not authorized, token is invalid or expired."
+}
+
+{
+    "success": false,
+    "message": "Not authorized, no token provided."
+}
+
+//Course - created
+{
+    "success": false,
+    "message": "Not authorized, no token provided."
+}
+
+{
+    "success": false,
+    "message": "Access denied. Instructor access required."
+}
+
+{
+    "title": "Mongo DB",
+    "description": "Building scalable RESTful services.",
+    "price": 390.99,
+    "category": "DataBase",
+    "status": "published"
+}
+
+{
+    "statusCode": 201,
+    "data": {
+        "title": "Mongo DB",
+        "description": "Building scalable RESTful services.",
+        "instructor": "693187e15fe5f9f87fe87a53",
+        "price": 390.99,
+        "category": "DataBase",
+        "status": "published",
+        "_id": "69319b469232be536c779493",
+        "createdAt": "2025-12-04T14:31:34.083Z",
+        "updatedAt": "2025-12-04T14:31:34.083Z",
+        "__v": 0
+    },
+    "message": "Course created successfully.",
+    "success": true
+}
+
+{
+    "success": false,
+    "message": "Please provide all required course details."
+}
+
+//Filter 
+courseRoutes{
+    "statusCode": 200,
+    "data": {
+        "courses": [
+            {
+                "_id": "692e92e75f903fc5078e7dd9",
+                "title": "Introduction to Express.js",
+                "description": "Learn the basics of building APIs with Express.",
+                "instructor": {
+                    "_id": "692dc369e85d1de2150422b9",
+                    "firstName": "Alice",
+                    "lastName": "Smith"
+                },
+                "price": 49.99,
+                "category": "Web Development",
+                "status": "published",
+                "createdAt": "2025-12-02T07:19:03.867Z",
+                "updatedAt": "2025-12-02T07:19:03.867Z",
+                "__v": 0
+            }
+        ],
+        "pagination": {
+            "totalCourses": 1,
+            "currentPage": 1,
+            "totalPages": 1,
+            "limit": 10
+        }
+    },
+    "message": "Courses retrieved successfully.",
+    "success": true
+}
+
+http://localhost:6000/api/courses?search=express
+http://localhost:6000/api/courses?category=Web Development
+http://localhost:6000/api/courses?status=published
+http://localhost:6000/api/courses?page=2&limit=5
+http://localhost:6000/api/courses?search=JavaScript&category=Web Development&page=3&limit=20
+
+//ALL courses
+{
+    "statusCode": 200,
+    "data": {
+        "courses": [
+            {
+                "_id": "69318c9b9232be536c779464",
+                "title": "Mongo DB",
+                "description": "Building scalable RESTful services.",
+                "instructor": {
+                    "_id": "693187e15fe5f9f87fe87a53",
+                    "firstName": "Madhu",
+                    "lastName": "mitha"
+                },
+                "price": 390.99,
+                "category": "DataBase",
+                "status": "published",
+                "createdAt": "2025-12-04T13:28:59.965Z",
+                "updatedAt": "2025-12-04T13:28:59.965Z",
+                "__v": 0
+            },
+            {
+                "_id": "692e92e75f903fc5078e7dd9",
+                "title": "Introduction to Express.js",
+                "description": "Learn the basics of building APIs with Express.",
+                "instructor": {
+                    "_id": "692dc369e85d1de2150422b9",
+                    "firstName": "Alice",
+                    "lastName": "Smith"
+                },
+                "price": 49.99,
+                "category": "Web Development",
+                "status": "published",
+                "createdAt": "2025-12-02T07:19:03.867Z",
+                "updatedAt": "2025-12-02T07:19:03.867Z",
+                "__v": 0
+            },
+            {
+                "_id": "692dc4a0e85d1de2150422c1",
+                "title": "Advanced Node.js API Design",
+                "description": "Building scalable RESTful services.",
+                "instructor": {
+                    "_id": "692dc369e85d1de2150422b9",
+                    "firstName": "Alice",
+                    "lastName": "Smith"
+                },
+                "price": 499.99,
+                "category": "Web Development",
+                "status": "published",
+                "createdAt": "2025-12-01T16:38:56.488Z",
+                "updatedAt": "2025-12-01T16:38:56.488Z",
+                "__v": 0
+            }
+        ],
+        "pagination": {
+            "totalCourses": 3,
+            "currentPage": 1,
+            "totalPages": 1,
+            "limit": 10
+        }
+    },
+    "message": "Courses retrieved successfully.",
+    "success": true
+}
+
+//Access using ID
+{
+    "success": false,
+    "message": "Course not found."
+}
+
+//update course
+{
+   "price": 599.99
+}
+
+{
+    "success": false,
+    "message": "Access denied. Instructor access required."
+}
+
+
+{
+    "success": false,
+    "message": "You are not authorized to update this course."
+}
+
+{
+    "success": false,
+    "message": "Access denied. Instructor access required."
+}
+
+{
+    "success": false,
+    "message": "Course not found."
+}
+
+{
+    "statusCode": 200,
+    "data": {
+        "_id": "69318c9b9232be536c779464",
+        "title": "Mongo DB",
+        "description": "Building scalable RESTful services.",
+        "instructor": "693187e15fe5f9f87fe87a53",
+        "price": 599.99,
+        "category": "DataBase",
+        "status": "published",
+        "createdAt": "2025-12-04T13:28:59.965Z",
+        "updatedAt": "2025-12-04T14:16:21.042Z",
+        "__v": 0
+    },
+    "message": "Course updated successfully.",
+    "success": true
+}
+
+//Delete
+{
+    "success": false,
+    "message": "Access denied. Instructor access required."
+}
+
+{
+    "success": false,
+    "message": "Course not found."
+}
+
+{
+    "statusCode": 200,
+    "data": null,
+    "message": "Course and associated enrollments deleted successfully.",
+    "success": true
+}
+{
+    "success": false,
+    "message": "Course not found."
+}
+
+//Enrollement
+{
+    "statusCode": 201,
+    "data": {
+        "student": "693187c25fe5f9f87fe87a50",
+        "course": "69319b469232be536c779493",
+        "isPaid": true,
+        "_id": "69319ee08a3f4c1e37ef3e4a",
+        "enrollmentDate": "2025-12-04T14:46:56.330Z",
+        "createdAt": "2025-12-04T14:46:56.336Z",
+        "updatedAt": "2025-12-04T14:46:56.336Z",
+        "__v": 0
+    },
+    "message": "Enrollment successful.",
+    "success": true
+}
+
+{
+    "success": false,
+    "message": "You are already enrolled in this course."
+}
+
+{
+    "success": false,
+    "message": "Access denied. Student access required."
+}
+
+{
+    "success": false,
+    "message": "Course not found or not available for enrollment."
+}
+
+//Retrieves
+{
+    "statusCode": 200,
+    "data": [
+        {
+            "_id": "69319ee08a3f4c1e37ef3e4a",
+            "student": "693187c25fe5f9f87fe87a50",
+            "course": {
+                "_id": "69319b469232be536c779493",
+                "title": "Mongo DB",
+                "description": "Building scalable RESTful services.",
+                "instructor": "693187e15fe5f9f87fe87a53",
+                "price": 390.99,
+                "category": "DataBase"
+            },
+            "isPaid": true,
+            "enrollmentDate": "2025-12-04T14:46:56.330Z",
+            "createdAt": "2025-12-04T14:46:56.336Z",
+            "updatedAt": "2025-12-04T14:46:56.336Z",
+            "__v": 0
+        }
+    ],
+    "message": "My enrollments retrieved successfully.",
+    "success": true
+}
+
+{
+    "success": false,
+    "message": "Course ID and Lesson ID are required."
+}
